@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: exam
+    database: EXAM
+    schema: PUBLIC
+    tables:
+      - name: ALBUM
+      - name: ARTIST
+      - name: GENRE
+      - name: MEDIATYPE
+      - name: PLAYLIST
+      - name: PLAYLISTTRACK
+      - name: TRACK

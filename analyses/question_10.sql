@@ -1,0 +1,6 @@
+{{ config(tags=['analyses']) }}
+
+SELECT GENRENAME, ROUND(AVG(BYTE_SIZE)/1048576, 1)  AS MEGABYTES
+FROM {{ ref('fct_track') }}
+GROUP BY GENRENAME
+ORDER BY MEGABYTES DESC

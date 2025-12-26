@@ -1,0 +1,6 @@
+{{ config(tags=['analyses']) }}
+
+SELECT NAME, COMPOSER
+FROM {{ ref('fct_track') }}
+WHERE UPPER(GENRENAME) = 'ROCK' OR UPPER(GENRENAME) = 'JAZZ'
+ORDER BY NAME, COMPOSER

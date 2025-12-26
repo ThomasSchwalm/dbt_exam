@@ -1,0 +1,6 @@
+{{ config(tags=['analyses']) }}
+
+SELECT t.NAME, t.COMPOSER, t.GENRENAME, a.ARTISTCOUNTRY
+FROM {{ ref('fct_track') }} t
+JOIN DIM_ALBUM a ON t.ALBUMID = a.ALBUMID
+WHERE UPPER(t.GENRENAME) LIKE '%ROCK%' AND UPPER(a.ARTISTCOUNTRY) = 'FRANCE'

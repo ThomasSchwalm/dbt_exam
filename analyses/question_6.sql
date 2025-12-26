@@ -1,0 +1,7 @@
+{{ config(tags=['analyses']) }}
+
+SELECT a.ARTISTNAME, COUNT(*) AS PIECES
+FROM {{ ref('fct_track') }} t
+JOIN DIM_ALBUM a ON t.ALBUMID = a.ALBUMID
+GROUP BY a.ARTISTNAME
+ORDER BY PIECES DESC

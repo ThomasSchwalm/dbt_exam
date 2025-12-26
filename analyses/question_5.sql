@@ -1,0 +1,6 @@
+{{ config(tags=['analyses']) }}
+
+SELECT ARTISTNAME, COUNT(*) AS TOTAL_NUM_ALBUMS
+FROM {{ ref('dim_album') }}
+GROUP BY ARTISTNAME
+ORDER BY ARTISTNAME
